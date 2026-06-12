@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aradhana Sinha | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #1a2e4a;
+      --blue: #1F4E79;
+      --accent: #e8a838;
+      --light: #f0f6ff;
+      --white: #ffffff;
+      --gray: #64748b;
+      --text: #1e293b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8faff;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--light); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(26,46,74,0.97);
+      backdrop-filter: blur(10px);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f1e35 0%, #1F4E79 50%, #1a3a5c 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232,168,56,0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.8rem; font-weight: 600;
+      padding: 6px 20px; border-radius: 50px;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.1; margin-bottom: 16px;
+      animation: fadeDown 0.9s ease both;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.75);
+      font-weight: 300; margin-bottom: 40px;
+      letter-spacing: 1px;
+      animation: fadeDown 1s ease both;
+    }
+    .hero-tags {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 48px;
+      animation: fadeDown 1.1s ease both;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.9);
+      padding: 8px 20px; border-radius: 50px;
+      font-size: 0.85rem; font-weight: 500;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      animation: fadeDown 1.2s ease both;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--navy);
+      padding: 14px 36px; border-radius: 50px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(232,168,56,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,168,56,0.5); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      padding: 14px 36px; border-radius: 50px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .scroll-indicator {
+      position: absolute; bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem; letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .scroll-indicator i { font-size: 1.2rem; }
+
+    /* SECTION BASE */
+    section { padding: 100px 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .section-line {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+      border-radius: 2px; margin-bottom: 48px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ABOUT */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .about-text p {
+      font-size: 1.05rem; line-height: 1.9;
+      color: #475569; margin-bottom: 20px;
+    }
+    .about-info-cards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .info-card {
+      background: var(--light);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px; border-radius: 0 8px 8px 0;
+    }
+    .info-card .label {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gray); margin-bottom: 4px;
+    }
+    .info-card .value {
+      font-size: 0.95rem; font-weight: 600; color: var(--navy);
+    }
+
+    /* SKILLS */
+    .skills { background: linear-gradient(135deg, #0f1e35 0%, #1F4E79 100%); }
+    .skills .section-title { color: var(--white); }
+    .skills .section-label { color: var(--accent); }
+
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .skill-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 32px 28px;
+      transition: all 0.3s;
+    }
+    .skill-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .skill-card-icon {
+      width: 52px; height: 52px;
+      background: rgba(232,168,56,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.4rem; color: var(--accent);
+    }
+    .skill-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--white);
+      margin-bottom: 16px;
+    }
+    .skill-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.85);
+      padding: 5px 14px; border-radius: 50px;
+      font-size: 0.8rem; margin: 4px 4px 0 0;
+    }
+
+    /* EDUCATION */
+    .education { background: var(--white); }
+    .edu-timeline { position: relative; }
+    .edu-timeline::before {
+      content: '';
+      position: absolute; left: 28px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--accent), var(--blue));
+    }
+    .edu-item {
+      display: flex; gap: 40px; margin-bottom: 48px; position: relative;
+    }
+    .edu-dot {
+      width: 58px; height: 58px; min-width: 58px;
+      background: var(--navy);
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--accent);
+      position: relative; z-index: 1;
+    }
+    .edu-card {
+      background: var(--light);
+      border-radius: 16px; padding: 28px 32px;
+      flex: 1;
+      border-left: 4px solid var(--accent);
+      transition: transform 0.3s;
+    }
+    .edu-card:hover { transform: translateX(6px); }
+    .edu-card .year {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .edu-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .edu-card .uni { color: var(--gray); font-size: 0.9rem; margin-bottom: 12px; }
+    .edu-result {
+      display: inline-block;
+      background: var(--navy); color: var(--white);
+      padding: 4px 16px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 600;
+    }
+
+    /* STRENGTHS */
+    .strengths { background: var(--light); }
+    .strengths-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .strength-card {
+      background: var(--white);
+      border-radius: 16px; padding: 32px 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      border-bottom: 4px solid transparent;
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .strength-card:hover {
+      border-bottom-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+    .strength-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.5rem; color: var(--accent);
+    }
+    .strength-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .strength-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+    /* WHAT I OFFER */
+    .offer { background: var(--white); }
+    .offer-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;
+    }
+    .offer-item {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding: 28px; border-radius: 16px;
+      background: var(--light);
+      border: 1px solid rgba(31,78,121,0.1);
+      transition: all 0.3s;
+    }
+    .offer-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 32px rgba(31,78,121,0.1);
+    }
+    .offer-icon {
+      width: 48px; height: 48px; min-width: 48px;
+      background: var(--navy);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: 1.2rem;
+    }
+    .offer-item h3 { color: var(--navy); font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .offer-item p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+    /* CONTACT */
+    .contact {
+      background: linear-gradient(135deg, #0f1e35 0%, #1F4E79 100%);
+      text-align: center;
+    }
+    .contact .section-title { color: var(--white); }
+    .contact .section-label { color: var(--accent); }
+    .contact-desc {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.05rem; margin-bottom: 48px;
+      max-width: 600px; margin-left: auto; margin-right: auto; margin-bottom: 48px;
+    }
+    .contact-cards {
+      display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px; padding: 28px 36px;
+      color: var(--white); text-decoration: none;
+      transition: all 0.3s; min-width: 200px;
+    }
+    .contact-card:hover {
+      background: rgba(232,168,56,0.15);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .contact-card i { font-size: 1.8rem; color: var(--accent); margin-bottom: 12px; display: block; }
+    .contact-card .c-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+    .contact-card .c-value { font-size: 0.95rem; font-weight: 600; }
+
+    /* FOOTER */
+    footer {
+      background: #080f1a;
+      text-align: center;
+      padding: 28px;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.85rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* ANIMATIONS */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .about-grid, .skills-grid, .strengths-grid, .offer-grid { grid-template-columns: 1fr; }
+      .about-info-cards { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      section { padding: 70px 5%; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Aradhana<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#strengths">Strengths</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge">✦ Available for Opportunities</div>
+  <h1>Aradhana<br/><span>Sinha</span></h1>
+  <p class="hero-subtitle">Computer Operator &nbsp;·&nbsp; Data Entry Specialist &nbsp;·&nbsp; IT Support</p>
+  <div class="hero-tags">
+    <span class="hero-tag"><i class="fas fa-graduation-cap"></i>&nbsp; BCA Graduate</span>
+    <span class="hero-tag"><i class="fas fa-map-marker-alt"></i>&nbsp; Aurangabad, Bihar</span>
+    <span class="hero-tag"><i class="fas fa-bolt"></i>&nbsp; Fresher — Immediate Joiner</span>
+  </div>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Get In Touch</a>
+    <a href="#skills" class="btn-outline">View Skills</a>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I am <strong>Aradhana Sinha</strong>, a motivated and detail-oriented BCA graduate from <strong>Magadh University</strong> (First Class). I have a strong foundation in computer applications, programming, and Microsoft Office tools that I built during my three years of honours study.</p>
+        <p>I am passionate about working in IT environments — whether it is maintaining data accuracy, providing technical support, or using my computer skills to improve office productivity. I believe in continuous learning and bringing genuine effort to every task I take on.</p>
+        <p>As a fresher, I am eager to prove myself in a professional environment. I am available immediately and ready to contribute from day one.</p>
+      </div>
+      <div class="about-info-cards">
+        <div class="info-card">
+          <div class="label">Full Name</div>
+          <div class="value">Aradhana Sinha</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Date of Birth</div>
+          <div class="value">10th July, 1996</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Location</div>
+          <div class="value">Aurangabad, Bihar</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Languages</div>
+          <div class="value">Hindi & English</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Degree</div>
+          <div class="value">BCA (Hons.) — 1st Class</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Availability</div>
+          <div class="value">Immediate Joiner</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Phone</div>
+          <div class="value">9608322298</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Status</div>
+          <div class="value">Fresher</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="container">
+    <p class="section-label">What I Know</p>
+    <h2 class="section-title" style="color:#fff;">Technical Skills</h2>
+    <div class="section-line"></div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="skill-card-icon"><i class="fas fa-code"></i></div>
+        <h3>Programming & Web</h3>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">C Language</span>
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">Data Structures</span>
+        <span class="skill-tag">DBMS</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon"><i class="fas fa-laptop"></i></div>
+        <h3>Microsoft Office</h3>
+        <span class="skill-tag">MS Excel</span>
+        <span class="skill-tag">MS Word</span>
+        <span class="skill-tag">PowerPoint</span>
+        <span class="skill-tag">Data Entry</span>
+        <span class="skill-tag">Internet & Email</span>
+        <span class="skill-tag">Computer Operations</span>
+        <span class="skill-tag">Typing</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon"><i class="fas fa-users"></i></div>
+        <h3>Soft Skills</h3>
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Hindi & English</span>
+        <span class="skill-tag">Team Player</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Detail Oriented</span>
+        <span class="skill-tag">Quick Learner</span>
+        <span class="skill-tag">Time Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="container">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+    <div class="edu-timeline reveal">
+      <div class="edu-item">
+        <div class="edu-dot"><i class="fas fa-university"></i></div>
+        <div class="edu-card">
+          <div class="year">2017 — 2020</div>
+          <h3>BCA (Hons.) — Bachelor of Computer Applications</h3>
+          <div class="uni">Magadh University, Bodh Gaya &nbsp;·&nbsp; S.S. College, Jehanabad</div>
+          <span class="edu-result">🏆 1st Class — 1027 / 1500</span>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"><i class="fas fa-flask"></i></div>
+        <div class="edu-card">
+          <div class="year">2012 — 2014</div>
+          <h3>Intermediate (12th) — Science Stream</h3>
+          <div class="uni">Bihar School Examination Board (B.S.E.B), Patna &nbsp;·&nbsp; Sardar Patel +2 High School, Nadi</div>
+          <span class="edu-result">2nd Division — 276 Marks</span>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"><i class="fas fa-school"></i></div>
+        <div class="edu-card">
+          <div class="year">2012</div>
+          <h3>Matriculation (10th)</h3>
+          <div class="uni">Bihar School Examination Board (B.S.E.B), Patna &nbsp;·&nbsp; Drzameer Ahsan High School, Dhorha</div>
+          <span class="edu-result">2nd Division — 265 Marks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section class="strengths" id="strengths">
+  <div class="container">
+    <p class="section-label">Why Choose Me</p>
+    <h2 class="section-title">Key Strengths</h2>
+    <div class="section-line"></div>
+    <div class="strengths-grid reveal">
+      <div class="strength-card">
+        <div class="strength-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Strong Academic Base</h3>
+        <p>BCA (1st Class) with hands-on knowledge of programming languages, computer applications, and IT fundamentals.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon"><i class="fas fa-table"></i></div>
+        <h3>MS Office Expert</h3>
+        <p>Proficient in Excel, Word, and PowerPoint for data entry, MIS reports, documentation, and professional presentations.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon"><i class="fas fa-globe"></i></div>
+        <h3>Web Basics</h3>
+        <p>Capable of building simple web pages using HTML, CSS, and JavaScript — ready to support IT and digital teams.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon"><i class="fas fa-comments"></i></div>
+        <h3>Bilingual Communication</h3>
+        <p>Fluent in Hindi and English — effective in client coordination, documentation, and team communication.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon"><i class="fas fa-rocket"></i></div>
+        <h3>Quick Learner</h3>
+        <p>Highly adaptable to new software, tools, systems, and work environments with minimal training time needed.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon"><i class="fas fa-check-circle"></i></div>
+        <h3>Immediate Joiner</h3>
+        <p>Fresher, available immediately — ready to contribute from day one with full dedication and enthusiasm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I OFFER -->
+<section class="offer" id="offer">
+  <div class="container">
+    <p class="section-label">Services</p>
+    <h2 class="section-title">What I Can Do For You</h2>
+    <div class="section-line"></div>
+    <div class="offer-grid reveal">
+      <div class="offer-item">
+        <div class="offer-icon"><i class="fas fa-keyboard"></i></div>
+        <div>
+          <h3>Data Entry & Documentation</h3>
+          <p>Accurate and fast data entry, record keeping, file management, and creating professional Word/Excel documents and reports.</p>
+        </div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-icon"><i class="fas fa-headset"></i></div>
+        <div>
+          <h3>IT Support & Computer Operations</h3>
+          <p>Basic hardware & software troubleshooting, internet configuration, system setup, and day-to-day computer operations support.</p>
+        </div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-icon"><i class="fas fa-file-excel"></i></div>
+        <div>
+          <h3>Excel & MIS Reports</h3>
+          <p>Creating spreadsheets, maintaining daily/monthly MIS reports, data formatting, filtering, and basic Excel formulas for office use.</p>
+        </div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div>
+          <h3>Presentation & Communication</h3>
+          <p>Designing clear PowerPoint presentations and communicating effectively in Hindi and English for meetings and client interaction.</p>
+        </div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-icon"><i class="fas fa-code"></i></div>
+        <div>
+          <h3>Basic Web Support</h3>
+          <p>Ability to assist with simple HTML/CSS web page updates, basic JavaScript tasks, and understanding of web technologies.</p>
+        </div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-icon"><i class="fas fa-database"></i></div>
+        <div>
+          <h3>Database & DBMS</h3>
+          <p>Basic knowledge of database management systems, data organization, queries, and maintaining structured data records.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-label">Let's Connect</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-line" style="margin: 0 auto 32px;"></div>
+    <p class="contact-desc">I am actively looking for IT Support, Computer Operator, or Data Entry opportunities. Feel free to reach out — I would love to hear from you!</p>
+    <div class="contact-cards reveal">
+      <a class="contact-card" href="tel:9608322298">
+        <i class="fas fa-phone"></i>
+        <div class="c-label">Phone</div>
+        <div class="c-value">9608322298</div>
+      </a>
+      <a class="contact-card" href="mailto:aradhanasinha8695@gmail.com">
+        <i class="fas fa-envelope"></i>
+        <div class="c-label">Email</div>
+        <div class="c-value">aradhanasinha8695@gmail.com</div>
+      </a>
+      <div class="contact-card">
+        <i class="fas fa-map-marker-alt"></i>
+        <div class="c-label">Location</div>
+        <div class="c-value">Aurangabad, Bihar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Aradhana Sinha</span> · Designed with ♥ · All Rights Reserved</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Nav active highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#e8a838' : '';
+    });
+  });
+</script>
+</body>
+</html>
